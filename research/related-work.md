@@ -6,7 +6,7 @@
 
 ### Search parameters
 - **Search date:** 2026-12-03 (UTC).
-- **Budget used:** 13 web search queries (within the 20-query cap) and 12 primary sources examined in depth (within the 12-source cap), plus 4 supporting references verified for bibliographic metadata.
+- **Budget used:** 13 web search queries (within the 20-query cap) and 12 primary sources examined in depth (within the 12-source cap), plus 5 supporting references verified for bibliographic metadata. *Review follow-up (2026-12-03):* Added `arXiv:2607.14166v3` (*Stop Means Stop* / SOUNDGATE) as an in-depth primary source inspected from its open-access arXiv LaTeX source, moving paywalled `Sha (2001)` to Section 5 (supporting foundational references) so the 12 in-depth slots prioritize accessible full texts and directly competing agent-control work.
 - **Verification channels:** arXiv Atom API (`export.arxiv.org/api/query`) and full-text arXiv HTML (`/html/<id>`), Crossref REST API (`api.crossref.org/works/<doi>`), GitHub REST API and raw source files (`raw.githubusercontent.com`), and live HTTP retrieval of official documentation pages.
 - **Target domains covered:** (1) terminology collision checks, (2) autonomic computing and MAPE-K, (3) declarative reconciliation and Kubernetes controllers, (4) durable execution workflows, (5) declarative LLM control, (6) agent runtimes and control planes, (7) runtime assurance and privilege/policy enforcement, and (8) resource-bounded intelligence and model cascading.
 
@@ -109,10 +109,11 @@ Each entry separates **source claims** (what the authors/docs state) from **veri
    - *Source claims & verified behavior:* Provides thread-scoped state checkpoints (`Checkpointer`) and cross-thread `Store` for durable resumption across crashes (*Persistence*), plus first-class `interrupt()` primitives that pause execution before sensitive actions and resume asynchronously upon human input (`approve`, `edit`, `reject`, *Interrupts*).
    - *Verified assessment:* Counterexample showing that mainstream agent runtimes already provide durable state persistence and human-in-the-loop authorization gates outside prompt text. What LangGraph does not enforce by default—though a user can build it on top—is an independent external-state observation oracle, ambiguous-write reconciliation protocol, or hard controller-enforced resource budgets.
 
-### F. Runtime assurance and policy/privilege enforcement
-10. **Sha (2001), *Using Simplicity to Control Complexity*** — *IEEE Software* 18(4):20–28, `doi:10.1109/MS.2001.936213`.
-    - *Access:* Bibliographic metadata verified via Crossref; publisher full text paywalled (inaccessible full text).
-    - *Relevance:* Introduces the **Simplex Architecture** for runtime assurance: wrapping a complex, unverified high-performance controller inside a simple, high-assurance monitor and safety fallback controller. CDC's thesis ("intelligence is a resource, not the controller") is conceptually a direct descendant of Simplex / runtime assurance applied to LLM agents.
+### F. Runtime assurance, effect gating, and policy/privilege enforcement
+10. **Khan (2026), *Stop Means Stop: Measuring and Repairing the Enforcement Gap in Agent-Framework Control Primitives* (SOUNDGATE)** — `arXiv:2607.14166v3` (2026-07-15, rev. 2026-08-08).
+    - *Access:* Full open-access arXiv LaTeX source inspected in memory (Abstract, Sec. 2.3, Sec. 3, Sec. 5, Sec. 5.5, Sec. 6.4).
+    - *Source claims:* Audits six widely used open-source agent frameworks and finds that none uphold barrier semantics for approval gates, cancellation, or timeouts—exposing sibling leaks during approval pauses (5 of 6 frameworks), replay double-execution, cancellation orphans, and timeout zombies (Abstract, Sec. 3). Proposes **SOUNDGATE**, an environment-external Rust admission gate enforcing `hold-until-decided`, `reject-cancels`, `dedup-on-replay`, and `fence-on-cancel` under a stated complete-mediation contract (discharged for network egress via loopback namespaces or cgroup eBPF hooks, Sec. 6.4), with mechanized verification across Verus, TLA+/TLC ($7.5\times 10^7$ states), TLAPS, and Loom (Abstract, Sec. 5.5).
+    - *Verified assessment:* **Directly overlaps CDC's human-authorization gates, replay deduplication, and cancellation fencing** with a far stronger formal and empirical foundation than CDC v0.1. Explicitly scoped as a *pre-execution side-effect admission barrier* (Sec. 2.3, Sec. 6.4): it does not model desired-state acceptance predicates, post-admission external-state reconciliation, or task-level resource/spend budgets (zero occurrences of `desired`, `reconcil`, or `budget` in the paper).
 
 11. **Shi et al. (2025/2026), *Progent: Securing AI Agents with Privilege Control*** — `arXiv:2504.11703v3` (2025-04-16, rev. 2026-05-14).
     - *Access:* Full arXiv HTML inspected (Sec. 1, 2.1–2.2, 3, 4).
@@ -130,6 +131,7 @@ Each entry separates **source claims** (what the authors/docs state) from **veri
 ## 5. Supporting references (verified metadata, not deep-inspected)
 
 These works were verified via Crossref or arXiv API during the search pass and are included in [paper/references.bib](../paper/references.bib) for lineage and completeness, but were not part of the 12-source deep-inspection budget:
+- **Sha (2001), *Using Simplicity to Control Complexity*** (*IEEE Software* 18(4):20–28, `doi:10.1109/MS.2001.936213`, paywalled full text): Foundational Simplex runtime-assurance architecture wrapping a complex, unverified controller inside a simple, high-assurance monitor and safety fallback.
 - **Russell & Wefald (1991), *Principles of Metareasoning*** (*Artificial Intelligence* 49(1–3):361–395, `doi:10.1016/0004-3702(91)90015-C`, paywalled full text): Theoretical foundation for bounded optimality and valuing computation under resource constraints.
 - **Debenedetti et al. (2025), *Defeating Prompt Injections by Design* (CaMeL)** (`arXiv:2503.18813v2`): Separates privileged control flow (P-LLM) from quarantined untrusted data processing (Q-LLM) with capability-based policy enforcement.
 - **Esposito et al. (2025), *Autonomic Microservice Management via Agentic AI and MAPE-K Integration*** (`arXiv:2506.22185v1`): Applies agentic AI inside classical MAPE-K loops for microservice anomaly detection and remediation.
