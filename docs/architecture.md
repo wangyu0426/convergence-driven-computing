@@ -4,7 +4,7 @@ Status: proposed specification; not a verified implementation.
 
 ## Model
 
-For a task, let D denote a versioned desired-state specification, O the latest observed state (including evidence provenance and freshness), P the policy and authorization configuration, and B the remaining resource budget. A durable controller selects an admissible action based on (D, O, P, B, history). A model can propose an action or assess evidence but cannot grant its own permissions, change the objective, or mark completion outside the controller.
+For a task, let D denote a versioned desired-state specification, O the latest observed state (including evidence provenance and freshness), P the policy and authorization configuration, and B the remaining resource budget. A durable controller selects an admissible action based on (D, O, P, B, history). Intelligence is an allocatable computational resource whose authority is explicitly governed. A model may propose actions, assess evidence, or select transitions under delegated authority; it cannot unilaterally grant itself permissions, revise the objective, exceed its budget, or bypass the required completion criteria. The controller is a logical role, not a requirement that all control decisions be deterministic or model-free.
 
 The acceptance predicate A(D, O) is three-valued: satisfied, unsatisfied, or unknown. Unknown is not success. Subjective objectives may require a bounded evaluator or human attestation; verification is not automatically objective just because it is encoded in software.
 
@@ -38,13 +38,13 @@ A lease alone cannot protect an external service that ignores fencing. External 
 | Role | Responsibility | Authority |
 | --- | --- | --- |
 | Observer | Collect external facts and provenance | Read |
-| Controller | Choose policy-permitted transitions | State transition |
+| Controller | Choose policy-permitted transitions; may use governed model decisions | Authorized state transition |
 | Mechanism | Execute a specified deterministic operation | Scoped write |
-| Judgment model | Classify uncertainty or propose next step | Advisory |
+| Judgment model | Classify uncertainty, evaluate evidence, or select a bounded next step | Advisory or explicitly delegated decision |
 | Agent worker | Perform bounded open-ended work | Delegated capability |
 | Human | Approve designated risks, revise intent, resolve ambiguity | Explicit authorization |
 
-Control decisions are reproducible given recorded inputs and policy where feasible; model outputs and external systems are not assumed deterministic.
+Roles describe authority boundaries, not fixed implementation types. A model may implement part of the controller or delegate to subagents where policy permits. Delegated decisions must remain subject to independently enforced scope, budget, authorization and acceptance requirements; a model's self-assertion cannot waive them. The current reference design retains a durable controller and programmatic enforcement of explicit constraints. Record decisions, inputs, policy and evidence for audit and replay where feasible; model outputs and external systems are not assumed deterministic.
 
 ## Candidate invariants
 

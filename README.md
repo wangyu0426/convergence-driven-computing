@@ -1,8 +1,8 @@
 # Convergence-Driven Computing
 
-**Intelligence is a resource, not the controller.**
+**Intelligence is an allocatable computational resource whose authority is explicitly governed.**
 
-Convergence-Driven Computing is a proposed architecture for autonomous software systems in which an explicit desired state, independently observed actual state, and a policy-governed reconciliation loop drive work. Agents provide bounded, fallible intelligence when deterministic mechanisms are insufficient; they do not own authoritative state or decide unilaterally that a task is complete.
+Convergence-Driven Computing is a proposed architecture for autonomous software systems in which an explicit desired state, independently observed actual state, and a policy-governed reconciliation loop drive work. Intelligent components may propose, execute, evaluate, or select control actions within explicitly delegated authority. Intelligence and control authority are distinct: model capability alone does not confer permission to change objectives, expand scope, exceed budgets, or establish completion without the required evidence.
 
 This is an early research project and position-paper draft, not a claim of a new general-purpose operating system or an established computing paradigm.
 
@@ -38,8 +38,8 @@ The loop can converge, remain pending, block for authorization, or terminate wit
 - **State over session:** durable task state is independent of any model session.
 - **Evidence over assertion:** completion is established by specified acceptance predicates, not an agent's verbal report.
 - **Reconciliation over blind replay:** after interruption, inspect external state and reconcile uncertain effects before retrying.
-- **Policy over prompt:** enforce permissions, resource limits, scope and stopping rules outside model instructions.
-- **Intelligence on demand:** use deterministic mechanisms for known operations, bounded model judgment for uncertainty, and human decisions for policy-designated risk.
+- **Policy over prompt:** enforce permissions, resource limits, scope and stopping rules independently of the model's self-assessment or instructions alone.
+- **Governed intelligence on demand:** allocate deterministic mechanisms, bounded model judgment, agent execution, and human decisions according to uncertainty, cost and policy-designated risk. Models may participate in control decisions, but delegation does not grant unilateral authority to expand their own permissions.
 - **Bounded failure:** a task may explicitly block or fail; the controller must not manufacture success or spend indefinitely.
 
 Events and durable execution remain useful implementation mechanisms. These categories are not mutually exclusive; a system can be event-driven and convergence-driven simultaneously.
